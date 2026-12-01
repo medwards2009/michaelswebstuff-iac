@@ -4,7 +4,7 @@ metadata:
   name: michaelswebstuff-ui
   namespace: michaelswebstuff-ui
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: michaelswebstuff-ui
