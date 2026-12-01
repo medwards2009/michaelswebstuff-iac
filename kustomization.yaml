@@ -1,8 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+# Entry point for the flux-system Flux Kustomization (path: ./).
+# - flux-system:          Flux itself (bootstrap-owned, don't hand-edit)
+# - infrastructure.yaml:  Flux Kustomization that reconciles ./infrastructure
+# - apps.yaml:            Flux Kustomization that reconciles ./apps
+#                         (dependsOn infrastructure)
 resources:
-  # Let's Encrypt ClusterIssuer. Not needed with the Cloudflare tunnel (home
-  # server). Uncomment for a VPS, after installing cert-manager.
-  # - cluster-scoped
   - flux-system
+  - infrastructure.yaml
+  - apps.yaml

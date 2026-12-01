@@ -1,7 +1,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cluster-apps
+  name: infrastructure
   namespace: flux-system
 spec:
   interval: 10m0s
@@ -10,8 +10,10 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  path: ./apps # path to where your app kustomization is
+  path: ./infrastructure
   prune: true
+  # Wait for everything here to be healthy before apps (which dependsOn this)
+  # are reconciled.
   wait: true
   decryption:
     provider: sops
